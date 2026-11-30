@@ -4,16 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F2EBZ2M60L"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-F2EBZ2M60L');
-  </script>
-
-  <title>Куда уходят ваши силы? Проверка тела за 60 секунд — Система М. и А. Воеводы</title>
+<title>Куда уходят ваши силы? Проверка тела за 60 секунд — Система М. и А. Воеводы</title>
   <link rel="icon" href="favicon777.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon777.png">
   <meta name="description" content="Пройдите 4 простых шага от сосудистого хирурга Михаила Воеводы (к.м.н., 30 лет стажа) и узнайте за минуту, где накапливается напряжение и с чего лучше начать.">
@@ -44,7 +35,6 @@
           webvisor:true
      });
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/113978304" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
 
   <!-- Fonts -->
@@ -120,12 +110,14 @@
   </style>
 </head>
 <body class="bg-ivory text-slate-900 font-sans antialiased selection:bg-gold selection:text-emeraldDeep overflow-x-hidden min-h-screen flex flex-col">
+  <!-- Yandex.Metrika noscript (вынесено из head для валидности HTML5) -->
+  <noscript><div><img src="https://mc.yandex.ru/watch/113978304" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
   <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
   <nav class="sticky top-0 z-50 bg-[#132A22]/95 backdrop-blur-md border-b border-gold/30 shadow-md">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between h-12 sm:h-14 gap-3">
-        <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <a href="/" class="flex items-center gap-2 shrink-0">
           <div class="w-7 h-7 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-goldLight font-serif font-bold text-xs shrink-0">
             В
           </div>
@@ -136,7 +128,7 @@
         </a>
 
         <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-emerald-100/85">
-          <a href="index.html" class="hover:text-goldLight transition">О книге</a>
+          <a href="/" class="hover:text-goldLight transition">О книге</a>
           <a href="stati.html" class="hover:text-goldLight transition">Статьи</a>
         </div>
       </div>
@@ -548,7 +540,7 @@
   <div id="cookieBanner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-[#1A352B]/95 backdrop-blur-md text-emerald-50 p-4 rounded-2xl border border-gold/40 shadow-2xl hidden">
     <div class="flex items-start justify-between gap-3">
       <p class="text-[11px] leading-relaxed">
-        Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="index.html#privacy" class="text-goldLight underline">политикой обработки данных</a>.
+        Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="/#privacy" class="text-goldLight underline">политикой обработки данных</a>.
       </p>
       <button type="button" onclick="acceptCookies()" class="bg-gold text-emeraldDeep font-bold text-xs px-3.5 py-1.5 rounded-lg shrink-0 hover:bg-goldLight transition">
         Понятно
@@ -560,7 +552,7 @@
     // =========================================================================
     // МАРШРУТЫ ПРОДУКТОВ:
     // - 149 ₽ и 249 ₽ (после разогрева тестом) -> прямой переход на Lava.top
-    // - 970 ₽ (полная книга) -> собственный продающий лендинг index.html
+    // - 970 ₽ (полная книга) -> собственный продающий лендинг /
     // =========================================================================
     const PRODUCTS_CONFIG = {
       otek: {
@@ -591,7 +583,7 @@
         format: 'Электронная книга PDF • 117 страниц • >30 практик и фото',
         price: '',
         priceNote: 'Подробное оглавление, примеры страниц и стоимость — на странице книги',
-        url: 'index.html',
+        url: '/',
         ctaText: 'Посмотреть книгу и содержание',
         goal: 'goal_test_cta_book',
         external: false
@@ -646,14 +638,11 @@
       return `${baseUrl}${sep}${query.toString()}`;
     }
 
-    // Аналитика (Яндекс.Метрика + GA4)
+    // Аналитика (Яндекс.Метрика)
     function reachGoalSafe(goalName) {
       try {
         if (typeof ym === 'function') {
           ym(113978304, 'reachGoal', goalName);
-        }
-        if (typeof gtag === 'function') {
-          gtag('event', goalName, { 'event_category': 'somatic_test' });
         }
       } catch (e) {}
     }
@@ -1105,7 +1094,7 @@
         altFooterHtml = `
           <div class="mt-4 pt-4 border-t border-slate-200 text-center text-xs text-slate-600">
             Нужна полная система (шея, спина, дыхание, питание и сон целиком)?
-            <a href="${buildUtmUrl('index.html', 'goal_test_alt_book_otek')}" onclick="reachGoalSafe('goal_test_alt_book_otek')" class="font-bold text-emeraldDeep underline hover:text-goldDark ml-1">Посмотреть содержание книги (117 стр.) →</a>
+            <a href="${buildUtmUrl('/', 'goal_test_alt_book_otek')}" onclick="reachGoalSafe('goal_test_alt_book_otek')" class="font-bold text-emeraldDeep underline hover:text-goldDark ml-1">Посмотреть содержание книги (117 стр.) →</a>
           </div>
         `;
       } else {
@@ -1121,7 +1110,7 @@
             <a href="${buildUtmUrl('utro_voevoda.html', 'goal_test_utro_landing')}" onclick="reachGoalSafe('goal_test_utro_landing')" class="font-semibold text-emeraldDeep underline hover:text-goldDark">
               Сначала посмотреть подробное описание практикума →
             </a>
-            <a href="${buildUtmUrl('index.html', 'goal_test_alt_book_utro')}" onclick="reachGoalSafe('goal_test_alt_book_utro')" class="text-slate-500 hover:text-emeraldDeep">
+            <a href="${buildUtmUrl('/', 'goal_test_alt_book_utro')}" onclick="reachGoalSafe('goal_test_alt_book_utro')" class="text-slate-500 hover:text-emeraldDeep">
               Или полная книга (117 стр.) →
             </a>
           </div>
