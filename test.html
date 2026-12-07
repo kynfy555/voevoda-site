@@ -102,11 +102,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .breath-orb {
-      transition-property: transform, box-shadow, background-color;
-      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform;
-    }
   </style>
 </head>
 <body class="bg-ivory text-slate-900 font-sans antialiased selection:bg-gold selection:text-emeraldDeep overflow-x-hidden min-h-screen flex flex-col">
@@ -425,7 +420,7 @@
       </div>
     </section>
 
-    <!-- ЭКРАН РЕЗУЛЬТАТА: 1) КОРОТКИЙ ВЕРДИКТ + ХИРУРГ → 2) РЕКОМЕНДОВАННЫЙ ШАГ (СРАЗУ БЕЗ ДОЛГОГО СКРОЛЛА) → 3) КАРТА ОТВЕТОВ → 4) ТРЕНАЖЁР -->
+    <!-- ЭКРАН РЕЗУЛЬТАТА: 1) ВЕРДИКТ + ХИРУРГ → 2) ОДНА КАРТОЧКА ПРОДУКТА (ЕДИНСТВЕННЫЙ CTA) → 3) КАРТА ОТВЕТОВ -->
     <section id="resultContainer" class="hidden space-y-5 fade-in">
 
       <!-- 1. ВЕРДИКТ И КОММЕНТАРИЙ ХИРУРГА -->
@@ -456,7 +451,7 @@
         </div>
       </div>
 
-      <!-- 2. ПЕРСОНАЛЬНОЕ НАЗНАЧЕНИЕ (ПРЯМАЯ КНОПКА НА ОПЛАТУ + ВТОРИЧНАЯ ССЫЛКА НА ЛЕНДИНГ) -->
+      <!-- 2. ПЕРСОНАЛЬНОЕ НАЗНАЧЕНИЕ (ЕДИНСТВЕННАЯ ЗОЛОТАЯ КНОПКА + ТИХАЯ ССЫЛКА НА ЛЕНДИНГ) -->
       <div id="recommendationCard" class="bg-white rounded-3xl border-2 border-gold shadow-xl p-5 sm:p-7">
         <!-- Заполняется динамически -->
       </div>
@@ -471,59 +466,6 @@
         </h3>
         <div id="resMetricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Заполняется скриптом -->
-        </div>
-      </div>
-
-      <!-- 4. БОНУС: 30-СЕКУНДНЫЙ ТРЕНАЖЁР «ФИЗИОЛОГИЧЕСКИЙ ВЗДОХ» -->
-      <div class="bg-emeraldDeep text-white rounded-3xl border-2 border-gold/50 shadow-xl p-5 sm:p-7 relative overflow-hidden">
-        <div class="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-gold/10 blur-3xl"></div>
-
-        <div class="relative z-10 text-center max-w-xl mx-auto">
-          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-goldLight bg-gold/15 border border-gold/30 px-3 py-1 rounded-full mb-2.5">
-            Бесплатная практика прямо сейчас • 30 секунд
-          </span>
-          <h3 class="font-serif text-lg sm:text-2xl font-bold text-white leading-snug mb-2">
-            Проверьте реакцию нервной системы за 30 секунд
-          </h3>
-          <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed mb-4">
-            Выполните 3 цикла <strong>«Физиологического вздоха»</strong> (глубокий вдох носом → короткий довдох → долгий плавный выдох через слегка сомкнутые губы), следуя за кругом:
-          </p>
-
-          <!-- Визуальный метроном дыхания -->
-          <div class="flex flex-col items-center justify-center my-3">
-            <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
-              <div class="absolute inset-0 rounded-full border border-gold/30"></div>
-              <div id="breathOrb"
-                   class="breath-orb w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#2E594A] to-[#1A352B] border-2 border-gold shadow-lg flex flex-col items-center justify-center px-3 text-center"
-                   style="transform: scale(0.85);">
-                <span id="breathPhaseTitle" class="font-serif font-bold text-sm sm:text-base text-goldLight leading-tight">Готовы?</span>
-                <span id="breathPhaseSub" class="text-[11px] text-emerald-100/85 mt-1">3 цикла • 30 сек</span>
-              </div>
-            </div>
-
-            <div id="breathCycleIndicator" class="text-xs font-semibold text-goldLight/90 mt-2 min-h-[18px]"></div>
-          </div>
-
-          <div id="breathControls" class="mt-2">
-            <button id="breathStartBtn" type="button" onclick="startBreathingTrainer()"
-                    class="gold-gradient-btn font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase tracking-wider inline-flex items-center gap-2">
-              <span>▶ Запустить 30-секундную перезагрузку</span>
-            </button>
-          </div>
-
-          <div id="breathDoneBox" class="hidden mt-4 bg-[#1A352B] border border-gold/40 rounded-2xl p-4 sm:p-5 text-left text-xs sm:text-sm text-emerald-50 leading-relaxed fade-in">
-            <strong class="text-goldLight block mb-1.5">✦ Обратите внимание на ощущения в плечах и глазах:</strong>
-            <p class="mb-4">
-              Три спокойных цикла через блуждающий нерв на пару минут сбавили обороты нервной системы — вы почувствовали это сами, без таблеток и долгих уговоров. Но одного приёма хватает ненадолго: чтобы напряжение не возвращалось через час, телу нужна простая система на весь день — от утреннего запуска кровотока до спокойного дыхания перед сном.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div id="breathDoneCtaWrap" class="w-full sm:w-auto"></div>
-              <button type="button" onclick="startBreathingTrainer()"
-                      class="text-xs font-medium text-emerald-100/70 hover:text-goldLight underline transition py-1">
-                ↻ Повторить 3 цикла
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -892,7 +834,6 @@
     }
 
     function renderResults() {
-      // Честная прямая маршрутизация по главному запросу с Шага 1
       let recommendedKey = 'book';
       if (state.mainPain === 'otek') {
         recommendedKey = 'otek';
@@ -1069,7 +1010,7 @@
         extraBlockHtml = `
           <div class="bg-ivory border border-slate-200 rounded-2xl p-4 my-4 text-left space-y-2 text-xs sm:text-sm text-slate-700">
             <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протокол №1 (3 мин лёжа):</strong> мягкий запуск кровотока и лимфы ещё до подъёма с постели.</span></div>
-            <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протоколы №2 и №3 (7 мин стоя):</strong> бережная разгрузка поясницы, позвоночника, шеи и утренний дренаж лица (антиотёк уже включён).</span></div>
+            <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протоколы №2 и №3 (7 мин стоя):</strong> бережная разгрузка поясницы, позвоночника, шеи и утренний дренаж лица (антиотёк уже вклюён).</span></div>
             <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Трекер на 7 дней + скидка на книгу:</strong> два 30-секундных приёма на рабочий день, лист практики на неделю и промокод на скидку при переходе на полную книгу.</span></div>
           </div>
         `;
@@ -1125,25 +1066,12 @@
         ${secondaryLinksHtml}
       `;
 
-      // Кнопка после 30-секундного тренажёра
-      document.getElementById('breathDoneCtaWrap').innerHTML = `
-        <a href="${checkoutUrl}" target="_blank" rel="noopener"
-           onclick="reachGoalSafe('${prod.goal}_after_breath')"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 gold-gradient-btn font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase tracking-wider">
-          <span>${prod.ctaText}</span>
-          <span>→</span>
-        </a>
-      `;
-
-      resetBreathTrainerUi();
       document.getElementById('quizContainer').classList.add('hidden');
       document.getElementById('resultContainer').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function restartQuiz() {
-      stopBreathTrainer();
-      resetBreathTrainerUi();
       resetBreathTimer();
       state.mainPain = 'multi';
       state.mainPainLabel = '';
@@ -1157,121 +1085,6 @@
       document.getElementById('resultContainer').classList.add('hidden');
       document.getElementById('quizContainer').classList.remove('hidden');
       goToStep(1);
-    }
-
-    // =========================================================================
-    // 30-СЕКУНДНЫЙ ТРЕНАЖЁР «ФИЗИОЛОГИЧЕСКИЙ ВЗДОХ» (3 цикла)
-    // =========================================================================
-    let breathTimeouts = [];
-    let breathActive = false;
-
-    function stopBreathTrainer() {
-      breathTimeouts.forEach(id => clearTimeout(id));
-      breathTimeouts = [];
-      breathActive = false;
-    }
-
-    function resetBreathTrainerUi() {
-      stopBreathTrainer();
-      const orb = document.getElementById('breathOrb');
-      const titleEl = document.getElementById('breathPhaseTitle');
-      const subEl = document.getElementById('breathPhaseSub');
-      const cycleEl = document.getElementById('breathCycleIndicator');
-      const controls = document.getElementById('breathControls');
-      const startBtn = document.getElementById('breathStartBtn');
-      const doneBox = document.getElementById('breathDoneBox');
-
-      orb.style.transitionDuration = '300ms';
-      orb.style.transform = 'scale(0.85)';
-      orb.style.boxShadow = '';
-      titleEl.textContent = 'Готовы?';
-      subEl.textContent = '3 цикла • 30 сек';
-      cycleEl.textContent = '';
-
-      doneBox.classList.add('hidden');
-      controls.classList.remove('hidden');
-      startBtn.classList.remove('opacity-50', 'pointer-events-none');
-      startBtn.innerHTML = '<span>▶ Запустить 30-секундную перезагрузку</span>';
-    }
-
-    function startBreathingTrainer() {
-      if (breathActive) return;
-      stopBreathTrainer();
-      breathActive = true;
-      reachGoalSafe('goal_test_breath_start');
-
-      const orb = document.getElementById('breathOrb');
-      const titleEl = document.getElementById('breathPhaseTitle');
-      const subEl = document.getElementById('breathPhaseSub');
-      const cycleEl = document.getElementById('breathCycleIndicator');
-      const controls = document.getElementById('breathControls');
-      const startBtn = document.getElementById('breathStartBtn');
-      const doneBox = document.getElementById('breathDoneBox');
-
-      doneBox.classList.add('hidden');
-      controls.classList.remove('hidden');
-      startBtn.classList.add('opacity-50', 'pointer-events-none');
-      startBtn.innerHTML = '<span>Идёт практика... дышите спокойно</span>';
-
-      const totalCycles = 3;
-      const phases = [];
-
-      for (let c = 1; c <= totalCycles; c++) {
-        phases.push({
-          cycle: c,
-          title: 'Вдох носом',
-          sub: 'Глубокий, плавный',
-          duration: 3000,
-          scale: 1.18,
-          glow: '0 0 35px rgba(197, 165, 114, 0.45)'
-        });
-        phases.push({
-          cycle: c,
-          title: 'Дополнительный вдох',
-          sub: 'Короткий, носом',
-          duration: 1300,
-          scale: 1.32,
-          glow: '0 0 50px rgba(226, 204, 168, 0.7)'
-        });
-        phases.push({
-          cycle: c,
-          title: 'Долгий выдох',
-          sub: 'Медленно через губы',
-          duration: 5700,
-          scale: 0.80,
-          glow: '0 0 15px rgba(197, 165, 114, 0.15)'
-        });
-      }
-
-      let offset = 0;
-      phases.forEach(p => {
-        const tId = setTimeout(() => {
-          cycleEl.textContent = `Цикл ${p.cycle} из ${totalCycles}`;
-          titleEl.textContent = p.title;
-          subEl.textContent = p.sub;
-          orb.style.transitionDuration = `${p.duration}ms`;
-          orb.style.transform = `scale(${p.scale})`;
-          orb.style.boxShadow = p.glow;
-        }, offset);
-        breathTimeouts.push(tId);
-        offset += p.duration;
-      });
-
-      const finishId = setTimeout(() => {
-        breathActive = false;
-        cycleEl.textContent = '3 цикла завершены • Спокойное дыхание';
-        titleEl.textContent = 'Готово ✦';
-        subEl.textContent = 'Пауза 5 секунд';
-        orb.style.transitionDuration = '800ms';
-        orb.style.transform = 'scale(0.95)';
-        orb.style.boxShadow = '0 0 25px rgba(197, 165, 114, 0.35)';
-
-        controls.classList.add('hidden');
-        startBtn.classList.remove('opacity-50', 'pointer-events-none');
-        doneBox.classList.remove('hidden');
-        reachGoalSafe('goal_test_breath_complete');
-      }, offset);
-      breathTimeouts.push(finishId);
     }
 
     // Cookie Banner (152-ФЗ)
