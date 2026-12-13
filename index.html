@@ -9,14 +9,11 @@
   <link rel="icon" href="favicon777.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon777.png">
   <meta name="description" content="Как снять скрытые мышечные зажимы и вернуть природную энергию. Авторская система сосудистого хирурга с 30-летним стажем Михаила Воеводы и Андрея Воеводы.">
-  
-  <!-- Предзагрузка главного изображения для ускорения первого экрана (LCP) -->
- <link rel="preload" as="image" href="cover.webp">
 
   <!-- SEO Оптимизация -->
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://avoevoda.com/">
-  
+
   <!-- Open Graph & Twitter Cards (Адаптировано под og-image.jpg 1200x630) -->
   <meta property="og:site_name" content="Собери себя заново — Михаил и Андрей Воевода">
   <meta property="og:title" content="Книга «Собери себя заново» — Авторская система сосудистого хирурга">
@@ -128,69 +125,439 @@
   </script>
   <!-- /Yandex.Metrika counter -->
 
-  <!-- Оптимизированный запрос шрифтов -->
+  <!-- Неблокирующее подключение шрифтов -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#132A22',
-            emeraldDark: '#1A352B',
-            emeraldCard: '#224438',
-            emeraldAccent: '#2E594A',
-            gold: '#C5A572',
-            goldLight: '#E2CCA8',
-            goldDark: '#8F7244',
-            ivory: '#f8f7f3',
-            parchment: '#f0ede4'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <!-- Скомпилированные статические стили (без Tailwind Play CDN) -->
   <style>
-    .bg-hero-radial {
-      background: radial-gradient(circle at 75% 30%, #355A4E 0%, #203E34 60%, #132A22 100%);
+    *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+    body{margin:0;line-height:inherit}
+    h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;margin:0}
+    p,ul,ol,figure,blockquote{margin:0;padding:0}
+    ul,ol{list-style:none}
+    a{color:inherit;text-decoration:inherit}
+    button{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0;background-color:transparent;background-image:none;cursor:pointer}
+    img,svg{display:block;vertical-align:middle}
+    img{max-width:100%;height:auto}
+    strong,b{font-weight:700}
+    summary{display:list-item}
+    summary.list-none::-webkit-details-marker{display:none}
+    .list-none{list-style-type:none}
+
+    .scroll-smooth{scroll-behavior:smooth}
+    .scroll-mt-20{scroll-margin-top:5rem}
+    .relative{position:relative}
+    .absolute{position:absolute}
+    .fixed{position:fixed}
+    .sticky{position:sticky}
+    .top-0{top:0}
+    .-top-24{top:-6rem}
+    .bottom-0{bottom:0}
+    .bottom-16{bottom:4rem}
+    .left-0{left:0}
+    .left-4{left:1rem}
+    .right-0{right:0}
+    .right-4{right:1rem}
+    .right-1\/4{right:25%}
+    .-inset-2{inset:-0.5rem}
+    .-inset-4{inset:-1rem}
+    .z-10{z-index:10}
+    .z-50{z-index:50}
+    .overflow-hidden{overflow:hidden}
+    .overflow-x-hidden{overflow-x:hidden}
+    .pointer-events-none{pointer-events:none}
+    .cursor-pointer{cursor:pointer}
+
+    .block{display:block}
+    .inline-block{display:inline-block}
+    .flex{display:flex}
+    .inline-flex{display:inline-flex}
+    .grid{display:grid}
+    .hidden{display:none}
+
+    .flex-1{flex:1 1 0%}
+    .shrink-0{flex-shrink:0}
+    .flex-col{flex-direction:column}
+    .flex-wrap{flex-wrap:wrap}
+    .items-start{align-items:flex-start}
+    .items-center{align-items:center}
+    .items-baseline{align-items:baseline}
+    .items-stretch{align-items:stretch}
+    .justify-center{justify-content:center}
+    .justify-between{justify-content:space-between}
+    .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+    .gap-1{gap:0.25rem}
+    .gap-1\.5{gap:0.375rem}
+    .gap-2{gap:0.5rem}
+    .gap-2\.5{gap:0.625rem}
+    .gap-3{gap:0.75rem}
+    .gap-3\.5{gap:0.875rem}
+    .gap-4{gap:1rem}
+    .gap-5{gap:1.25rem}
+    .gap-6{gap:1.5rem}
+    .gap-8{gap:2rem}
+    .gap-x-2{column-gap:0.5rem}
+    .gap-y-0\.5{row-gap:0.125rem}
+
+    .w-5{width:1.25rem}
+    .w-6{width:1.5rem}
+    .w-7{width:1.75rem}
+    .w-96{width:24rem}
+    .w-\[105px\]{width:105px}
+    .w-full{width:100%}
+    .min-w-0{min-width:0}
+    .min-w-\[290px\]{min-width:290px}
+    .max-w-md{max-width:28rem}
+    .max-w-lg{max-width:32rem}
+    .max-w-xl{max-width:36rem}
+    .max-w-2xl{max-width:42rem}
+    .max-w-3xl{max-width:48rem}
+    .max-w-5xl{max-width:64rem}
+    .max-w-6xl{max-width:72rem}
+    .max-w-\[330px\]{max-width:330px}
+    .max-w-\[375px\]{max-width:375px}
+    .h-5{height:1.25rem}
+    .h-6{height:1.5rem}
+    .h-7{height:1.75rem}
+    .h-14{height:3.5rem}
+    .h-96{height:24rem}
+    .h-auto{height:auto}
+    .object-contain{object-fit:contain}
+
+    .mx-2{margin-left:0.5rem;margin-right:0.5rem}
+    .mx-auto{margin-left:auto;margin-right:auto}
+    .my-6{margin-top:1.5rem;margin-bottom:1.5rem}
+    .mt-0\.5{margin-top:0.125rem}
+    .mt-1{margin-top:0.25rem}
+    .mt-1\.5{margin-top:0.375rem}
+    .mt-2{margin-top:0.5rem}
+    .mt-2\.5{margin-top:0.625rem}
+    .mt-3{margin-top:0.75rem}
+    .mt-3\.5{margin-top:0.875rem}
+    .mt-4{margin-top:1rem}
+    .mt-6{margin-top:1.5rem}
+    .mt-8{margin-top:2rem}
+    .mb-0{margin-bottom:0}
+    .mb-0\.5{margin-bottom:0.125rem}
+    .mb-1{margin-bottom:0.25rem}
+    .mb-1\.5{margin-bottom:0.375rem}
+    .mb-2{margin-bottom:0.5rem}
+    .mb-2\.5{margin-bottom:0.625rem}
+    .mb-3{margin-bottom:0.75rem}
+    .mb-3\.5{margin-bottom:0.875rem}
+    .mb-4{margin-bottom:1rem}
+    .mb-5{margin-bottom:1.25rem}
+    .mb-6{margin-bottom:1.5rem}
+    .mb-8{margin-bottom:2rem}
+    .mb-10{margin-bottom:2.5rem}
+    .mb-12{margin-bottom:3rem}
+
+    .p-1\.5{padding:0.375rem}
+    .p-2\.5{padding:0.625rem}
+    .p-3{padding:0.75rem}
+    .p-3\.5{padding:0.875rem}
+    .p-4{padding:1rem}
+    .p-5{padding:1.25rem}
+    .p-6{padding:1.5rem}
+    .px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+    .px-2{padding-left:0.5rem;padding-right:0.5rem}
+    .px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+    .px-3{padding-left:0.75rem;padding-right:0.75rem}
+    .px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+    .px-4{padding-left:1rem;padding-right:1rem}
+    .px-5{padding-left:1.25rem;padding-right:1.25rem}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .px-7{padding-left:1.75rem;padding-right:1.75rem}
+    .px-9{padding-left:2.25rem;padding-right:2.25rem}
+    .py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+    .py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+    .py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+    .py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+    .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+    .py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+    .py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+    .py-4{padding-top:1rem;padding-bottom:1rem}
+    .py-8{padding-top:2rem;padding-bottom:2rem}
+    .py-12{padding-top:3rem;padding-bottom:3rem}
+    .py-14{padding-top:3.5rem;padding-bottom:3.5rem}
+    .py-16{padding-top:4rem;padding-bottom:4rem}
+    .pt-1{padding-top:0.25rem}
+    .pt-2{padding-top:0.5rem}
+    .pt-3{padding-top:0.75rem}
+    .pt-3\.5{padding-top:0.875rem}
+    .pt-4{padding-top:1rem}
+    .pt-5{padding-top:1.25rem}
+    .pt-7{padding-top:1.75rem}
+    .pb-2\.5{padding-bottom:0.625rem}
+    .pb-5{padding-bottom:1.25rem}
+    .pb-12{padding-bottom:3rem}
+    .pb-28{padding-bottom:7rem}
+    .pl-6{padding-left:1.5rem}
+    .first\:pt-0:first-child{padding-top:0}
+    .last\:pb-0:last-child{padding-bottom:0}
+
+    .space-y-2>:not([hidden])~:not([hidden]){margin-top:0.5rem}
+    .space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:0.625rem}
+    .space-y-3>:not([hidden])~:not([hidden]){margin-top:0.75rem}
+    .space-y-3\.5>:not([hidden])~:not([hidden]){margin-top:0.875rem}
+    .space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+    .space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
+    .divide-y>:not([hidden])~:not([hidden]){border-top-width:1px;border-top-style:solid}
+    .divide-slate-100>:not([hidden])~:not([hidden]){border-color:#f1f5f9}
+
+    .font-sans{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+    .font-serif{font-family:'Playfair Display',Georgia,serif}
+    .antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .text-\[9px\]{font-size:9px}
+    .text-\[10px\]{font-size:10px}
+    .text-\[11px\]{font-size:11px}
+    .text-xs{font-size:0.75rem;line-height:1rem}
+    .text-sm{font-size:0.875rem;line-height:1.25rem}
+    .text-base{font-size:1rem;line-height:1.5rem}
+    .text-lg{font-size:1.125rem;line-height:1.75rem}
+    .text-xl{font-size:1.25rem;line-height:1.75rem}
+    .text-2xl{font-size:1.5rem;line-height:2rem}
+    .text-3xl{font-size:1.875rem;line-height:2.25rem}
+    .font-medium{font-weight:500}
+    .font-semibold{font-weight:600}
+    .font-bold{font-weight:700}
+    .font-extrabold{font-weight:800}
+    .italic{font-style:italic}
+    .not-italic{font-style:normal}
+    .uppercase{text-transform:uppercase}
+    .underline{text-decoration-line:underline}
+    .line-through{text-decoration-line:line-through}
+    .leading-none{line-height:1}
+    .leading-tight{line-height:1.25}
+    .leading-snug{line-height:1.375}
+    .leading-relaxed{line-height:1.625}
+    .leading-\[1\.15\]{line-height:1.15}
+    .tracking-tight{letter-spacing:-0.025em}
+    .tracking-wide{letter-spacing:0.025em}
+    .tracking-wider{letter-spacing:0.05em}
+    .tracking-widest{letter-spacing:0.1em}
+    .text-left{text-align:left}
+    .text-center{text-align:center}
+    .whitespace-nowrap{white-space:nowrap}
+
+    .text-white{color:#ffffff}
+    .text-emeraldDeep{color:#132A22}
+    .text-emeraldAccent{color:#2E594A}
+    .text-gold{color:#C5A572}
+    .text-goldLight{color:#E2CCA8}
+    .text-goldLight\/95{color:rgba(226,204,168,0.95)}
+    .text-goldDark{color:#8F7244}
+    .text-slate-400{color:#94a3b8}
+    .text-slate-500{color:#64748b}
+    .text-slate-600{color:#475569}
+    .text-slate-700{color:#334155}
+    .text-slate-900{color:#0f172a}
+    .text-emerald-50{color:#ecfdf5}
+    .text-emerald-50\/95{color:rgba(236,253,245,0.95)}
+    .text-emerald-100{color:#d1fae5}
+    .text-emerald-100\/75{color:rgba(209,250,229,0.75)}
+    .text-emerald-100\/80{color:rgba(209,250,229,0.8)}
+    .text-emerald-100\/85{color:rgba(209,250,229,0.85)}
+    .text-emerald-100\/90{color:rgba(209,250,229,0.9)}
+    .text-emerald-200\/50{color:rgba(167,243,208,0.5)}
+    .text-emerald-200\/70{color:rgba(167,243,208,0.7)}
+    .text-emerald-200\/75{color:rgba(167,243,208,0.75)}
+    .text-emerald-200\/80{color:rgba(167,243,208,0.8)}
+    .text-emerald-200\/85{color:rgba(167,243,208,0.85)}
+    .text-emerald-700{color:#047857}
+    .text-red-700{color:#b91c1c}
+
+    .bg-ivory{background-color:#f8f7f3}
+    .bg-parchment{background-color:#f0ede4}
+    .bg-white{background-color:#ffffff}
+    .bg-white\/95{background-color:rgba(255,255,255,0.95)}
+    .bg-white\/5{background-color:rgba(255,255,255,0.05)}
+    .bg-emeraldDeep{background-color:#132A22}
+    .bg-emeraldDark\/80{background-color:rgba(26,53,43,0.8)}
+    .bg-gold{background-color:#C5A572}
+    .bg-gold\/10{background-color:rgba(197,165,114,0.1)}
+    .bg-gold\/15{background-color:rgba(197,165,114,0.15)}
+    .bg-gold\/20{background-color:rgba(197,165,114,0.2)}
+    .bg-gold\/25{background-color:rgba(197,165,114,0.25)}
+    .bg-emerald-50{background-color:#ecfdf5}
+    .bg-red-900{background-color:#7f1d1d}
+    .bg-\[\#132A22\]{background-color:#132A22}
+    .bg-\[\#132A22\]\/95{background-color:rgba(19,42,34,0.95)}
+    .bg-\[\#132A22\]\/90{background-color:rgba(19,42,34,0.9)}
+    .bg-\[\#132A22\]\/80{background-color:rgba(19,42,34,0.8)}
+    .bg-\[\#132A22\]\/70{background-color:rgba(19,42,34,0.7)}
+    .bg-\[\#1A352B\]{background-color:#1A352B}
+    .bg-\[\#1A352B\]\/95{background-color:rgba(26,53,43,0.95)}
+    .bg-\[\#1A352B\]\/85{background-color:rgba(26,53,43,0.85)}
+    .bg-\[\#24473B\]{background-color:#24473B}
+    .bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}
+    .from-white\/15{--tw-gradient-from:rgba(255,255,255,0.15);--tw-gradient-to:rgba(255,255,255,0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+    .via-gold\/30{--tw-gradient-to:rgba(197,165,114,0);--tw-gradient-stops:var(--tw-gradient-from),rgba(197,165,114,0.3),var(--tw-gradient-to)}
+    .to-white\/15{--tw-gradient-to:rgba(255,255,255,0.15)}
+
+    .border{border-width:1px}
+    .border-2{border-width:2px}
+    .border-t{border-top-width:1px}
+    .border-b{border-bottom-width:1px}
+    .border-t-4{border-top-width:4px}
+    .border-b-4{border-bottom-width:4px}
+    .border-l-4{border-left-width:4px}
+    .border-gold{border-color:#C5A572}
+    .border-gold\/20{border-color:rgba(197,165,114,0.2)}
+    .border-gold\/25{border-color:rgba(197,165,114,0.25)}
+    .border-gold\/30{border-color:rgba(197,165,114,0.3)}
+    .border-gold\/40{border-color:rgba(197,165,114,0.4)}
+    .border-gold\/45{border-color:rgba(197,165,114,0.45)}
+    .border-gold\/50{border-color:rgba(197,165,114,0.5)}
+    .border-gold\/80{border-color:rgba(197,165,114,0.8)}
+    .border-white\/10{border-color:rgba(255,255,255,0.1)}
+    .border-slate-100{border-color:#f1f5f9}
+    .border-slate-200{border-color:#e2e8f0}
+    .border-slate-200\/70{border-color:rgba(226,232,240,0.7)}
+    .border-slate-200\/80{border-color:rgba(226,232,240,0.8)}
+    .border-slate-200\/90{border-color:rgba(226,232,240,0.9)}
+    .border-emerald-500{border-color:#10b981}
+    .border-emerald-700\/60{border-color:rgba(4,120,87,0.6)}
+    .border-emeraldAccent\/80{border-color:rgba(46,89,74,0.8)}
+    .border-emeraldCard{border-color:#224438}
+    .border-red-400{border-color:#f87171}
+
+    .rounded{border-radius:0.25rem}
+    .rounded-md{border-radius:0.375rem}
+    .rounded-lg{border-radius:0.5rem}
+    .rounded-xl{border-radius:0.75rem}
+    .rounded-r-xl{border-top-right-radius:0.75rem;border-bottom-right-radius:0.75rem}
+    .rounded-2xl{border-radius:1rem}
+    .rounded-3xl{border-radius:1.5rem}
+    .rounded-full{border-radius:9999px}
+
+    .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}
+    .shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1)}
+    .shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1)}
+    .shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -4px rgba(0,0,0,0.1)}
+    .shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1)}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
+    .opacity-50{opacity:0.5}
+    .opacity-90{opacity:0.9}
+    .blur-md{filter:blur(12px)}
+    .blur-2xl{filter:blur(40px)}
+    .blur-3xl{filter:blur(64px)}
+    .backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}
+    .transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}
+    .duration-500{transition-duration:500ms}
+
+    .hover\:text-goldLight:hover{color:#E2CCA8}
+    .hover\:text-white:hover{color:#ffffff}
+    .hover\:text-goldDark:hover{color:#8F7244}
+    .hover\:text-emeraldDeep:hover{color:#132A22}
+    .hover\:bg-slate-100:hover{background-color:#f1f5f9}
+    .hover\:bg-emerald-50:hover{background-color:#ecfdf5}
+    .hover\:bg-goldLight:hover{background-color:#E2CCA8}
+    .hover\:border-gold:hover{border-color:#C5A572}
+    .hover\:scale-\[1\.02\]:hover{transform:scale(1.02)}
+    .group[open] .group-open\:rotate-45{transform:rotate(45deg)}
+    .selection\:bg-gold::selection,.selection\:bg-gold *::selection{background-color:#C5A572}
+    .selection\:text-emeraldDeep::selection,.selection\:text-emeraldDeep *::selection{color:#132A22}
+
+    @media (min-width:640px){
+      .sm\:inline{display:inline}
+      .sm\:hidden{display:none}
+      .sm\:flex-nowrap{flex-wrap:nowrap}
+      .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sm\:w-7{width:1.75rem}
+      .sm\:w-8{width:2rem}
+      .sm\:w-\[130px\]{width:130px}
+      .sm\:w-auto{width:auto}
+      .sm\:h-7{height:1.75rem}
+      .sm\:h-8{height:2rem}
+      .sm\:h-16{height:4rem}
+      .sm\:max-w-md{max-width:28rem}
+      .sm\:bottom-4{bottom:1rem}
+      .sm\:left-auto{left:auto}
+      .sm\:right-4{right:1rem}
+      .sm\:gap-0{gap:0}
+      .sm\:gap-2\.5{gap:0.625rem}
+      .sm\:gap-3{gap:0.75rem}
+      .sm\:mb-2{margin-bottom:0.5rem}
+      .sm\:mb-4{margin-bottom:1rem}
+      .sm\:mb-6{margin-bottom:1.5rem}
+      .sm\:mb-14{margin-bottom:3.5rem}
+      .sm\:p-3\.5{padding:0.875rem}
+      .sm\:p-4{padding:1rem}
+      .sm\:p-5{padding:1.25rem}
+      .sm\:p-6{padding:1.5rem}
+      .sm\:p-7{padding:1.75rem}
+      .sm\:p-8{padding:2rem}
+      .sm\:p-9{padding:2.25rem}
+      .sm\:p-10{padding:2.5rem}
+      .sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}
+      .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+      .sm\:py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+      .sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+      .sm\:py-16{padding-top:4rem;padding-bottom:4rem}
+      .sm\:py-20{padding-top:5rem;padding-bottom:5rem}
+      .sm\:py-24{padding-top:6rem;padding-bottom:6rem}
+      .sm\:pb-0{padding-bottom:0}
+      .sm\:pl-7{padding-left:1.75rem}
+      .sm\:rounded-full{border-radius:9999px}
+      .sm\:text-\[10px\]{font-size:10px}
+      .sm\:text-\[13px\]{font-size:13px}
+      .sm\:text-\[15px\]{font-size:15px}
+      .sm\:text-\[26px\]{font-size:26px}
+      .sm\:text-xs{font-size:0.75rem;line-height:1rem}
+      .sm\:text-sm{font-size:0.875rem;line-height:1.25rem}
+      .sm\:text-base{font-size:1rem;line-height:1.5rem}
+      .sm\:text-lg{font-size:1.125rem;line-height:1.75rem}
+      .sm\:text-xl{font-size:1.25rem;line-height:1.75rem}
+      .sm\:text-2xl{font-size:1.5rem;line-height:2rem}
+      .sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+      .sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+      .sm\:text-5xl{font-size:3rem;line-height:1}
+      .sm\:tracking-wider{letter-spacing:0.05em}
     }
-    .bg-forest-deep {
-      background: radial-gradient(circle at 25% 20%, #355A4E 0%, #203E34 65%, #132A22 100%);
+
+    @media (min-width:768px){
+      .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
-    .gold-gradient-btn {
-      background: linear-gradient(180deg, #EAD0A1 0%, #D4B272 50%, #B88E45 100%);
-      color: #05130d !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-      box-shadow: 0 10px 28px -5px rgba(212, 178, 114, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: all 0.25s ease;
-      white-space: nowrap;
+
+    @media (min-width:1024px){
+      .lg\:flex{display:flex}
+      .lg\:inline-flex{display:inline-flex}
+      .lg\:hidden{display:none}
+      .lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+      .lg\:col-span-4{grid-column:span 4/span 4}
+      .lg\:col-span-5{grid-column:span 5/span 5}
+      .lg\:col-span-7{grid-column:span 7/span 7}
+      .lg\:col-span-8{grid-column:span 8/span 8}
+      .lg\:gap-8{gap:2rem}
+      .lg\:gap-12{gap:3rem}
+      .lg\:mb-7{margin-bottom:1.75rem}
+      .lg\:px-8{padding-left:2rem;padding-right:2rem}
+      .lg\:text-right{text-align:right}
+      .lg\:text-\[42px\]{font-size:42px}
     }
-    .gold-gradient-btn:hover {
-      background: linear-gradient(180deg, #F3DEB8 0%, #DFBE82 55%, #C89F55 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 15px 32px -5px rgba(212, 178, 114, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+    @media (min-width:1280px){
+      .xl\:gap-5{gap:1.25rem}
+      .xl\:text-sm{font-size:0.875rem;line-height:1.25rem}
+      .xl\:text-base{font-size:1rem;line-height:1.5rem}
     }
-    .book-3d-shadow {
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 255, 255, 0.2), 0 0 40px rgba(197, 165, 114, 0.45);
-    }
-    .mystery-card {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mystery-card:hover {
-      transform: translateY(-4px);
-    }
-    summary.list-none::-webkit-details-marker {
-      display: none;
-    }
+
+    .bg-hero-radial{background:radial-gradient(circle at 75% 30%,#355A4E 0%,#203E34 60%,#132A22 100%)}
+    .bg-forest-deep{background:radial-gradient(circle at 25% 20%,#355A4E 0%,#203E34 65%,#132A22 100%)}
+    .gold-gradient-btn{background:linear-gradient(180deg,#EAD0A1 0%,#D4B272 50%,#B88E45 100%);color:#05130d !important;text-shadow:0 1px 0 rgba(255,255,255,0.35);box-shadow:0 10px 28px -5px rgba(212,178,114,0.45),inset 0 1px 0 rgba(255,255,255,0.6);transition:all 0.25s ease;white-space:nowrap}
+    .gold-gradient-btn:hover{background:linear-gradient(180deg,#F3DEB8 0%,#DFBE82 55%,#C89F55 100%);transform:translateY(-2px);box-shadow:0 15px 32px -5px rgba(212,178,114,0.65),inset 0 1px 0 rgba(255,255,255,0.75)}
+    .book-3d-shadow{box-shadow:0 30px 60px rgba(0,0,0,0.6),0 0 50px rgba(255,255,255,0.2),0 0 40px rgba(197,165,114,0.45)}
+    .mystery-card{transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
+    .mystery-card:hover{transform:translateY(-4px)}
   </style>
 </head>
 <body class="bg-ivory text-slate-900 font-sans antialiased selection:bg-gold selection:text-emeraldDeep overflow-x-hidden pb-28 sm:pb-0">
@@ -201,7 +568,7 @@
   <nav class="sticky top-0 z-50 bg-[#132A22]/95 backdrop-blur-md border-b border-gold/30 shadow-lg">
     <div class="max-w-6xl mx-auto px-3 sm:px-6">
       <div class="flex items-center justify-between h-14 sm:h-16 py-2 gap-2">
-        
+
         <a href="/" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-goldLight font-serif font-bold text-xs sm:text-base shrink-0">
             В
@@ -221,7 +588,7 @@
           <a href="stati.html" class="hover:text-goldLight transition">Статьи</a>
           <a href="test.html" onclick="reachGoalSafe('goal_nav_test')" class="text-goldLight hover:text-white transition">Тест</a>
         </div>
-        
+
         <!-- Кнопка заказа + Кнопка мобильного/планшетного меню (скрыта от 1024px) -->
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a href="https://app.lava.top/products/e9509a53-07b3-4349-a47b-a4ca6c4b54a3?utm_source=avoevoda&utm_medium=landing_main&utm_campaign=nav_btn"
@@ -230,7 +597,7 @@
              class="gold-gradient-btn font-extrabold text-[10px] sm:text-sm px-2.5 sm:px-5 py-1.5 sm:py-2.5 rounded-lg uppercase tracking-wide">
             Получить книгу
           </a>
-          
+
           <!-- Кнопка «Гамбургер» для смартфонов и планшетов (<1024px) -->
           <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden p-1.5 rounded-lg bg-emeraldDark/80 border border-emerald-700/60 text-goldLight hover:text-white transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +608,7 @@
 
       </div>
     </div>
-    
+
     <!-- ВЫПАДАЮЩЕЕ МОБИЛЬНОЕ / ПЛАНШЕТНОЕ МЕНЮ -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#132A22] border-t border-gold/20 px-4 pt-3 pb-5 space-y-3 shadow-xl absolute w-full">
       <a href="#paradox" class="mobile-link block text-sm font-medium text-emerald-100 hover:text-goldLight transition">Парадокс усталости</a>
@@ -260,9 +627,9 @@
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 sm:py-16 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
+
         <div class="lg:col-span-7 text-left">
-          
+
           <!-- Компактный бейдж формата и масштаба издания -->
           <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full bg-gold/15 border border-gold/40 text-goldLight text-[11px] sm:text-xs font-semibold mb-3.5 sm:mb-4">
             <span>✦ Книга-практикум (PDF, 117 стр.)</span>
@@ -287,7 +654,7 @@
             <div class="flex items-center gap-4">
               <div class="w-[105px] sm:w-[130px] shrink-0 relative">
                 <div class="absolute -inset-2 bg-gold/25 rounded-xl blur-md pointer-events-none"></div>
-                <img src="cover.webp" width="750" height="1060" fetchpriority="high" decoding="async"
+                <img src="cover.webp" width="750" height="1060" decoding="async"
                      alt="Обложка книги «Собери себя заново»"
                      class="relative z-10 w-full h-auto rounded-lg shadow-lg">
               </div>
@@ -308,7 +675,7 @@
                target="_blank" rel="noopener"
                onclick="reachGoalSafe('goal_hero_mobile')"
                class="mt-3.5 w-full gold-gradient-btn font-extrabold text-sm py-3.5 px-5 rounded-xl uppercase tracking-wider inline-flex items-center justify-center gap-2">
-              <span>Забрать книгу сейчас</span>
+              <span>Получить книгу сейчас</span>
               <span>→</span>
             </a>
             <p class="text-[11px] text-emerald-200/80 mt-2 text-center">
@@ -356,7 +723,7 @@
                target="_blank" rel="noopener"
                onclick="reachGoalSafe('goal_hero_desktop')"
                class="gold-gradient-btn font-extrabold text-base px-9 py-4 rounded-xl uppercase tracking-wider inline-flex items-center justify-center gap-3">
-              <span>Забрать книгу сейчас</span>
+              <span>Получить книгу сейчас</span>
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
               </svg>
@@ -370,11 +737,11 @@
         <!-- ПРАВАЯ КОЛОНКА (ДЛЯ ДЕСКТОПА) -->
         <div class="hidden lg:flex lg:col-span-5 flex-col items-center">
           <div class="w-full max-w-[375px]">
-            
+
             <div class="relative">
               <div class="absolute -inset-4 bg-gradient-to-tr from-white/15 via-gold/30 to-white/15 rounded-3xl blur-2xl opacity-90 pointer-events-none"></div>
               <div class="relative">
-                <img id="userCoverImg" src="cover.webp" width="750" height="1060" fetchpriority="high" decoding="async"
+                <img id="userCoverImg" src="cover.webp" width="750" height="1060" decoding="async"
                      alt="Обложка книги «Собери себя заново», авторы Михаил и Андрей Воевода"
                      class="relative z-10 w-full h-auto rounded-xl book-3d-shadow transition-transform duration-500 hover:scale-[1.02]">
               </div>
@@ -397,7 +764,7 @@
   <!-- 2. ПАРАДОКС УСТАЛОСТИ И ФИЗИОЛОГИЯ СКРЫТОГО НАПРЯЖЕНИЯ -->
   <section id="paradox" class="py-14 sm:py-20 bg-parchment border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      
+
       <div class="text-center max-w-3xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent bg-white px-3.5 py-1 rounded-full shadow-sm">Парадокс усталости • Взгляд физиологии</span>
         <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emeraldDeep mt-3 leading-tight">
@@ -505,9 +872,9 @@
   <!-- 3. ИСПОВЕДЬ У ОПЕРАЦИОННОГО СТОЛА + ЖИВОЕ ФОТО АВТОРОВ -->
   <section id="surgeon" class="py-14 sm:py-20 bg-forest-deep text-white border-b-4 border-gold relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         <div class="lg:col-span-7 space-y-4">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-goldLight bg-gold/15 border border-gold/30 px-3.5 py-1 rounded-full">
             Взгляд изнутри медицины • Почему родилась эта книга
@@ -515,7 +882,7 @@
           <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
             «За 30 лет работы сосудистым хирургом я видел тысячи людей. И однажды понял неудобную правду...»
           </h2>
-          
+
           <div class="space-y-3.5 text-xs sm:text-base text-emerald-100/90 leading-relaxed font-serif italic bg-[#132A22]/80 p-5 sm:p-6 rounded-2xl border-l-4 border-gold shadow-md">
             <p>
               «Когда стоишь у операционного стола три десятилетия, видишь человеческий организм без прикрас. Видишь, как спазмируются и теряют эластичность сосуды, как страдают от застоя ткани и органы, как гаснет жизненная сила даже у совсем не старых людей.
@@ -536,9 +903,9 @@
         <div class="lg:col-span-5 space-y-5">
           <!-- Реальный портрет сосудистого хирурга -->
           <div class="bg-[#132A22]/90 border border-gold/40 rounded-2xl p-4 sm:p-5 shadow-xl">
-            <img src="images/surgion.webp" width="682" height="1024"
-     alt="Михаил Воевода — кандидат медицинских наук, доцент кафедры хирургии, сосудистый хирург"
-     class="w-full max-w-[330px] mx-auto h-auto rounded-xl border border-gold/30 block">
+            <img src="images/surgion.webp" width="682" height="1024" loading="lazy" decoding="async"
+                 alt="Михаил Воевода — кандидат медицинских наук, доцент кафедры хирургии, сосудистый хирург"
+                 class="w-full max-w-[330px] mx-auto h-auto rounded-xl border border-gold/30 block">
             <p class="text-xs text-goldLight font-semibold mt-3 text-center leading-relaxed">
               Михаил Воевода — к.м.н., доцент кафедры хирургии, сосудистый хирург (более 30 лет практики)
             </p>
@@ -584,7 +951,7 @@
   <!-- 4. ГЛАВНЫЙ МАГНИТ ЛЮБОПЫТСТВА: «7 КЛЮЧЕВЫХ МЕХАНИЗМОВ КНИГИ» -->
   <section id="mysteries" class="py-14 sm:py-20 bg-ivory border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      
+
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-goldDark bg-white px-3.5 py-1 rounded-full border border-slate-200">Архитектура книги-практикума</span>
         <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emeraldDeep mt-3 leading-tight">
@@ -594,7 +961,7 @@
 
       <!-- Сетка из 6 карточек (Механизмы 1–6) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-        
+
         <!-- Механизм №1 -->
         <div class="mystery-card bg-white rounded-2xl p-6 border-2 border-slate-200/90 hover:border-gold shadow-sm flex flex-col justify-between">
           <div>
@@ -865,12 +1232,13 @@
             <!-- Иллюстрация: Схема со стр. 30 -->
             <div class="bg-white rounded-2xl p-2.5 sm:p-3.5 shadow-md mb-6">
               <img
-  src="images/schema-stress.webp"
-  width="960"
-  height="640"
-  alt="Схема физиологической цепочки стресса и мышечного зажима из книги «Собери себя заново» (стр. 30)"
-  class="w-full h-auto rounded-xl object-contain block"
->
+                src="images/schema-stress.webp"
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                alt="Схема физиологической цепочки стресса и мышечного зажима из книги «Собери себя заново» (стр. 30)"
+                class="w-full h-auto rounded-xl object-contain block"
               >
             </div>
           </div>
@@ -894,7 +1262,7 @@
   <!-- 6. ИНТЕРАКТИВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ «ДВА СЦЕНАРИЯ ОДНОГО ДНЯ» -->
   <section id="scenarios" class="py-14 sm:py-20 bg-ivory border-t border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      
+
       <div class="text-center max-w-3xl mx-auto mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent bg-white px-3.5 py-1 rounded-full shadow-sm border border-slate-200/80">
           Как это встраивается в обычный день
@@ -1048,7 +1416,7 @@
   <section class="py-12 sm:py-20 bg-hero-radial text-white border-t-4 border-gold">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-gold text-center">
-        
+
         <span class="inline-block bg-gold/15 border border-gold/40 text-goldDark font-bold text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full">
           Полное издание • 117 страниц PDF
         </span>
@@ -1075,7 +1443,7 @@
         </div>
 
         <div class="flex flex-col items-center">
-          
+
           <!-- Блок цены -->
           <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
             <span class="text-slate-400 line-through text-xl font-medium">1 490 ₽</span>
@@ -1086,11 +1454,11 @@
           <!-- Якорь ценности -->
           <div class="bg-gold/10 border border-gold/30 rounded-xl p-3.5 sm:p-4 mb-5 max-w-md mx-auto text-center shadow-sm">
             <p class="text-xs text-emeraldDeep font-medium leading-relaxed">
-              <span class="text-goldDark font-bold uppercase tracking-wider text-[10px] block mb-1">Сравните ценность:</span> 
+              <span class="text-goldDark font-bold uppercase tracking-wider text-[10px] block mb-1">Сравните ценность:</span>
               970 ₽ — это меньше одного похода в аптеку за витаминами и мазями и в 4–5 раз дешевле одного сеанса у остеопата или мануального терапевта. А выверенная система заботы о теле и сосудах остаётся в вашей семейной библиотеке навсегда.
             </p>
           </div>
-          
+
           <a href="https://app.lava.top/products/e9509a53-07b3-4349-a47b-a4ca6c4b54a3?utm_source=avoevoda&utm_medium=landing_main&utm_campaign=final_btn"
              target="_blank" rel="noopener"
              onclick="reachGoalSafe('goal_final')"
@@ -1210,25 +1578,27 @@
     }
 
     // Логика мобильного / планшетного меню
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
 
-    menuBtn.addEventListener('click', function() {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
       });
-    });
+
+      var mobileLinks = document.querySelectorAll('.mobile-link');
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
 
     function switchScenario(mode) {
-      const panelA = document.getElementById('panelScenarioA');
-      const panelB = document.getElementById('panelScenarioB');
-      const btnA = document.getElementById('btnScenarioA');
-      const btnB = document.getElementById('btnScenarioB');
+      var panelA = document.getElementById('panelScenarioA');
+      var panelB = document.getElementById('panelScenarioB');
+      var btnA = document.getElementById('btnScenarioA');
+      var btnB = document.getElementById('btnScenarioB');
 
       if (mode === 'B') {
         panelA.classList.add('hidden');
@@ -1243,22 +1613,37 @@
       }
     }
 
-    // Логика баннера Cookie
+    // Логика баннера Cookie с защитой для строгих браузеров
     function acceptCookies() {
-      localStorage.setItem('avoevoda_cookie_accepted', 'true');
-      document.getElementById('cookieBanner').classList.add('hidden');
+      try { localStorage.setItem('avoevoda_cookie_accepted', 'true'); } catch (e) {}
+      var banner = document.getElementById('cookieBanner');
+      if (banner) banner.classList.add('hidden');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!localStorage.getItem('avoevoda_cookie_accepted')) {
-        document.getElementById('cookieBanner').classList.remove('hidden');
+    // Раскрытие оферты / политики по якорной ссылке (в том числе при переходе с мини-лендингов)
+    function openLegalFromHash() {
+      var h = window.location.hash;
+      if (h === '#offer' || h === '#privacy') {
+        var target = document.querySelector(h);
+        if (target) target.open = true;
       }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      try {
+        if (!localStorage.getItem('avoevoda_cookie_accepted')) {
+          var banner = document.getElementById('cookieBanner');
+          if (banner) banner.classList.remove('hidden');
+        }
+      } catch (e) {}
+      openLegalFromHash();
     });
 
-    // Плавное открытие блоков юридической информации при клике по ссылкам
-    document.querySelectorAll('a[href="#offer"], a[href="#privacy"]').forEach(a => {
-      a.addEventListener('click', () => {
-        const target = document.querySelector(a.getAttribute('href'));
+    window.addEventListener('hashchange', openLegalFromHash);
+
+    document.querySelectorAll('a[href="#offer"], a[href="#privacy"]').forEach(function(a) {
+      a.addEventListener('click', function() {
+        var target = document.querySelector(a.getAttribute('href'));
         if (target) target.open = true;
       });
     });
