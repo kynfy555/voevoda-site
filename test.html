@@ -257,8 +257,8 @@
                     class="option-card w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 flex items-start gap-3">
               <span class="w-6 h-6 rounded-full border-2 border-goldDark text-goldDark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">Б</span>
               <div>
-                <span class="block font-bold text-emeraldDeep text-sm sm:text-base">Шея и плечи плотные, до конца не расслабляются</span>
-                <span class="block text-xs text-slate-600 mt-0.5">Тяжесть в воротниковой зоне осталась даже после выдоха.</span>
+                <span class="block font-bold text-emeraldDeep text-sm sm:text-base">Мышцы шеи и плеч напряжены, до конца не расслабляются</span>
+                <span class="block text-xs text-slate-600 mt-0.5">Тяжесть в области шеи и надплечий осталась даже после выдоха.</span>
               </div>
             </button>
 
@@ -420,7 +420,7 @@
       </div>
     </section>
 
-    <!-- ЭКРАН РЕЗУЛЬТАТА: 1) ВЕРДИКТ + ХИРУРГ → 2) ОДНА КАРТОЧКА ПРОДУКТА (ЕДИНСТВЕННЫЙ CTA) → 3) КАРТА ОТВЕТОВ -->
+    <!-- ЭКРАН РЕЗУЛЬТАТА: 1) ВЕРДИКТ + ХИРУРГ → 2) КАРТА СОСТОЯНИЯ → 3) ОДИН РЕКОМЕНДОВАННЫЙ ШАГ НА СВОЙ ЛЕНДИНГ -->
     <section id="resultContainer" class="hidden space-y-5 fade-in">
 
       <!-- 1. ВЕРДИКТ И КОММЕНТАРИЙ ХИРУРГА -->
@@ -451,12 +451,7 @@
         </div>
       </div>
 
-      <!-- 2. ПЕРСОНАЛЬНОЕ НАЗНАЧЕНИЕ (ЕДИНСТВЕННАЯ ЗОЛОТАЯ КНОПКА + ТИХАЯ ССЫЛКА НА ЛЕНДИНГ) -->
-      <div id="recommendationCard" class="bg-white rounded-3xl border-2 border-gold shadow-xl p-5 sm:p-7">
-        <!-- Заполняется динамически -->
-      </div>
-
-      <!-- 3. ПОДРОБНАЯ КАРТА ОТВЕТОВ (4 ИНДИКАТОРА) -->
+      <!-- 2. ПОДРОБНАЯ КАРТА ОТВЕТОВ (4 ИНДИКАТОРА — ПОЛНАЯ ПОЛЬЗА ДО ПРЕДЛОЖЕНИЯ) -->
       <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md p-5 sm:p-7">
         <span class="block text-[11px] font-extrabold uppercase tracking-widest text-goldDark mb-1">
           Разбор по 4 точкам проверки
@@ -467,6 +462,11 @@
         <div id="resMetricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Заполняется скриптом -->
         </div>
+      </div>
+
+      <!-- 3. ПЕРСОНАЛЬНОЕ НАЗНАЧЕНИЕ (ОДНА ЧИСТАЯ КНОПКА НА СВОЙ ЛЕНДИНГ avoevoda.com) -->
+      <div id="recommendationCard" class="bg-white rounded-3xl border-2 border-gold shadow-xl p-5 sm:p-7">
+        <!-- Заполняется динамически -->
       </div>
 
     </section>
@@ -496,100 +496,52 @@
 
   <script>
     // =========================================================================
-    // 2-ШАГОВАЯ АРХИТЕКТУРА:
-    // Главная кнопка на экране результата ведёт сразу на кассу Lava.top,
-    // а под ней остаётся тихая ссылка на лендинг для тех, кто хочет почитать подробнее.
+    // ЧИСТЫЙ МАРШРУТ ЧЕРЕЗ СОБСТВЕННЫЕ ЛЕНДИНГИ avoevoda.com:
+    // Единственная кнопка ведёт на релевантную страницу внутри сайта без прямой
+    // переброски холодного читателя на чужую кассу и без разрыва сессии в Метрике.
     // =========================================================================
     const PRODUCTS_CONFIG = {
       otek: {
         title: 'Анатомия чёткого овала',
         subtitle: '7-минутный утренний протокол сосудистого хирурга для разгрузки шеи и свежести лица',
-        format: 'PDF-практикум • Пошаговые фото и техника безопасности',
-        oldPrice: '',
+        format: 'Электронный PDF-практикум • Пошаговые фото и техника безопасности',
         price: '149 ₽',
-        priceNote: 'PDF-файл придёт на почту сразу после оплаты на Lava.top',
-        url: 'https://app.lava.top/products/e0802088-6854-4572-90fd-fbdcf27b7f9b',
+        priceNote: 'Электронный PDF с пошаговыми фото. Оплата по СБП, картой (РФ, РБ, зарубежные) или PayPal — файл приходит на почту сразу.',
         landingUrl: 'Anti_Otek.html',
-        landingLabel: 'Сначала посмотреть подробное описание практикума',
-        ctaText: 'Открыть практикум за 149 ₽',
-        goal: 'goal_test_cta_otek',
-        landingGoal: 'goal_test_landing_otek'
+        ctaText: 'Посмотреть программу практикума →',
+        goal: 'goal_test_landing_otek'
       },
       utro: {
         title: 'Утренний перезапуск за 10 минут',
         subtitle: '4 пошаговых фото-протокола для лёгкой спины, тонуса и свежего лица с утра',
-        format: 'PDF-практикум • 4 фото-протокола + трекер на 7 дней',
-        oldPrice: '',
+        format: 'Электронный PDF-практикум • 4 фото-протокола + трекер на 7 дней',
         price: '249 ₽',
-        priceNote: 'PDF-файл придёт на почту сразу после оплаты на Lava.top',
-        url: 'https://app.lava.top/products/faff982f-087a-4112-aa1f-8a85ca3f7c25',
+        priceNote: 'Электронный PDF с пошаговыми фото. Оплата по СБП, картой (РФ, РБ, зарубежные) или PayPal — файл приходит на почту сразу.',
         landingUrl: 'utro_voevoda.html',
-        landingLabel: 'Сначала посмотреть подробное описание практикума',
-        ctaText: 'Открыть практикум за 249 ₽',
-        goal: 'goal_test_cta_utro',
-        landingGoal: 'goal_test_landing_utro'
+        ctaText: 'Посмотреть программу практикума →',
+        goal: 'goal_test_landing_utro'
       },
       book: {
         title: 'Книга-система «Собери себя заново»',
-        subtitle: '12 лет личной практики и 30 лет опыта сосудистого хирурга: как за 10–15 минут в день вернуть лёгкость утром, ясную голову после обеда и глубокий сон без жёстких диет и тяжёлых тренировок',
+        subtitle: '30 лет врачебного стажа сосудистого хирурга и 12 лет личной проверки практик: домашняя система на 10–15 минут в день для лёгкого утра, ровных сил днём и глубокого сна — без жёстких диет и зала',
         format: 'Электронная книга PDF • 117 страниц • более 30 практик с фото',
-        oldPrice: '1 490 ₽',
         price: '970 ₽',
-        priceNote: 'Полная книга PDF (117 стр.) сразу на почту после оплаты на Lava.top',
-        url: 'https://app.lava.top/products/e9509a53-07b3-4349-a47b-a4ca6c4b54a3',
+        priceNote: 'Электронная книга PDF (117 стр. с фото). Оплата по СБП, картой (РФ, РБ, зарубежные) или PayPal — файл приходит на почту сразу.',
         landingUrl: '/',
-        landingLabel: 'Сначала посмотреть содержание и примеры страниц книги',
-        ctaText: 'Получить книгу за 970 ₽',
-        goal: 'goal_test_cta_book',
-        landingGoal: 'goal_test_landing_book'
+        ctaText: 'Посмотреть содержание книги →',
+        goal: 'goal_test_landing_book'
       }
     };
 
-    // =========================================================================
-    // СКВОЗНОЕ СОХРАНЕНИЕ ВХОДЯЩИХ UTM-МЕТОК
-    // =========================================================================
-    const incomingUtm = (function captureIncomingUtm() {
-      const params = new URLSearchParams(window.location.search);
-      const fromUrl = {
-        utm_source: params.get('utm_source') || '',
-        utm_medium: params.get('utm_medium') || '',
-        utm_campaign: params.get('utm_campaign') || '',
-        utm_term: params.get('utm_term') || ''
-      };
-
-      if (fromUrl.utm_source || fromUrl.utm_campaign) {
-        try {
-          sessionStorage.setItem('avoevoda_incoming_utm', JSON.stringify(fromUrl));
-        } catch (e) {}
-        return fromUrl;
-      }
-
-      try {
-        const saved = sessionStorage.getItem('avoevoda_incoming_utm');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-
-      return fromUrl;
-    })();
-
-    function buildUtmUrl(baseUrl, goalName) {
+    // Внутренняя ссылка без utm_* параметров, чтобы Яндекс.Метрика не дробила
+    // текущий визит на две отдельные сессии и сохраняла исходный источник трафика.
+    function buildInternalLandingUrl(baseUrl, recommendedKey) {
       const sep = baseUrl.includes('?') ? '&' : '?';
-      const utmSource = incomingUtm.utm_source || 'avoevoda';
-      const utmMedium = incomingUtm.utm_medium || 'test_page';
-      const utmCampaign = incomingUtm.utm_campaign || goalName;
-      const utmContent = `test_${state.focus}_${state.mainPain || 'none'}_${goalName}`;
-
       const query = new URLSearchParams({
-        utm_source: utmSource,
-        utm_medium: utmMedium,
-        utm_campaign: utmCampaign,
-        utm_content: utmContent
+        from: 'test',
+        rec: recommendedKey,
+        pain: state.mainPain || 'none'
       });
-
-      if (incomingUtm.utm_term) {
-        query.set('utm_term', incomingUtm.utm_term);
-      }
-
       return `${baseUrl}${sep}${query.toString()}`;
     }
 
@@ -821,7 +773,7 @@
           return 'Выраженных мышечных зажимов в покое сейчас нет, но главный сбой идёт по линии питания и дневного ритма — именно резкие перепады после еды гасят ясность головы во второй половине дня.';
         }
         if (state.mainPain === 'sleep') {
-          return 'Выраженных мышечных зажимов в покое нет, но нервная система не успевает переключаться в режим глубокого ночного восстановления — поэтому утром не хватает ощущения отдыха.';
+          return 'Выраженных мышечных зажимов в покое нет, но нервная система не успевает спокойно переключиться на глубокий ночной отдых — поэтому утром не хватает чувства восстановления.';
         }
         return 'По вашим ответам усталость накапливается на всех отрезках дня — от утреннего подъёма до дневного спада и ночного сна. Одним разовым приёмом такой фон не убрать.';
       }
@@ -830,7 +782,7 @@
         return `По вашим ответам сошлись два звена: ${mainPhrase} и ${topLabels[0]} — вместе они не дают организму восстанавливаться до конца.`;
       }
 
-      return `По вашим ответам сошлись сразу несколько факторов: ${mainPhrase}, ${topLabels[0]} и ${topLabels[1]}. Вместе они держат тело в режиме фоновой перегрузки.`;
+      return `По вашим ответам сошлись сразу несколько факторов: ${mainPhrase}, ${topLabels[0]} и ${topLabels[1]}. Вместе они не дают нервной системе и сосудам полноценно восстановиться.`;
     }
 
     function renderResults() {
@@ -857,30 +809,30 @@
           : 'После сна замедлен отток жидкости от тканей лица';
 
         resSummary.textContent = hasNeckOrScalpTension
-          ? 'По вашим ответам мышцы шеи и сухожильный шлем держат лишнее напряжение — ночью жидкость задерживается в рыхлых тканях лица, а утром перегруженная шея не даёт ей свободно уйти.'
+          ? 'По вашим ответам мышцы шеи и сухожильный шлем держат лишнее напряжение — ночью жидкость задерживается в рыхлых тканях лица, а утром напряжённые мышцы шеи мешают ей свободно уйти.'
           : 'Ночью помощь гравитации выключается, и жидкость задерживается в тканях лица. В норме она уходит за 20–30 минут после подъёма, но при замедленном оттоке одутловатость держится часами.';
 
         resDoctorNote.innerHTML = `
-          <p>У вен и лимфатических сосудов шеи очень тонкие и податливые стенки. Когда мышцы шеи и затылок зажаты, они сдавливают пути оттока извне как плотный воротник.</p>
-          <p>Патчи и массажёры лишь временно разгоняют жидкость под кожей, поэтому к следующему утру припухлость возвращается. Чтобы убрать причину, достаточно 7 спокойных минут утром для бережного освобождения путей оттока.</p>
+          <p>У вен и лимфатических сосудов шеи очень тонкие стенки. Когда мышцы шеи и затылочной области спазмированы, они сдавливают пути оттока снаружи.</p>
+          <p>Патчи и холод лишь на короткое время сужают поверхностные сосуды, поэтому к завтраку припухлость часто возвращается. Чтобы убрать причину, достаточно 7 спокойных минут утром для бережного освобождения путей оттока.</p>
         `;
       } else if (recommendedKey === 'utro') {
         resHeadline.textContent = 'Ночная скованность тормозит утренний кровоток и ясность головы';
 
         resSummary.textContent = hasAnyPhysicalTension
-          ? 'По вашим ответам мышцы не успевают полностью расслабиться за ночь — ткани остаются плотными, поэтому первые полчаса после сна даются тяжело и тело долго «раскачивается».'
-          : 'За 7–8 часов сна без движения кровоток и лимфа замедляются — поэтому без мягкого утреннего запуска телу требуется долгая раскачка и кофе.';
+          ? 'По вашим ответам мышцы не успевают полностью расслабиться за ночь — они сохраняют остаточный тонус, поэтому первые полчаса после сна даются тяжело и тело долго «раскачивается».'
+          : 'За 7–8 часов сна без движения кровоток и лимфоотток замедляются — поэтому без мягкого утреннего запуска телу требуется долгая раскачка и кофе.';
 
         resDoctorNote.innerHTML = `
-          <p>За ночь соединительные оболочки мышц теряют подвижность, а у лимфы нет собственного насоса — её запускают только мягкие движения и дыхание. Ранний кофе лишь маскирует усталость, не снимая застой.</p>
+          <p>За ночь без движения кровоток замедляется, а межпозвоночные диски и мягкие ткани становятся менее подвижными. У лимфатической системы нет собственного насоса — её работу запускают только мягкие движения мышц и спокойное дыхание. Ранний кофе лишь на время приглушает усталость, не убирая скованность.</p>
           <p>Решающими становятся первые 10 минут после пробуждения: короткая последовательность простых движений запускает кровоток и возвращает лёгкость в спине и голове — без резких наклонов и тяжёлых тренировок.</p>
         `;
       } else {
         resHeadline.textContent = 'Усталость накапливается быстрее, чем тело успевает отдыхать';
         resSummary.textContent = buildDynamicBookSummary();
         resDoctorNote.innerHTML = `
-          <p>За 30 лет в сосудистой хирургии я много раз видел одну ошибку: усталость пытаются убрать по частям — только витаминами, кофе или ранним сном. Но напряжённые мышцы тормозят венозный отток, частое дыхание мешает мелким сосудам расслабиться, а резкие скачки глюкозы после обеда гасят ясность головы.</p>
-          <p>Вернуть запас прочности помогает не жёсткий режим, а простая связка на весь день: 10 минут мягкого запуска утром, грамотный порядок привычных блюд без диет и 3 минуты спокойного дыхания вечером для глубокого сна.</p>
+          <p>За 30 лет в сосудистой хирургии я много раз видел одну и ту же ошибку: усталость пытаются убрать точечно — добавляют витамины или лишнюю чашку кофе, не трогая причину. Но если мышцы шеи и спины не расслабляются, венозный отток идёт хуже, а резкие скачки сахара после обеда и поверхностное дыхание доедают остаток сил к вечеру.</p>
+          <p>Вернуть запас прочности помогает не жёсткая дисциплина, а понятная связка привычек в течение дня: короткий мягкий запуск утром и спокойная перестройка питания, дыхания и вечернего отдыха.</p>
         `;
       }
 
@@ -973,11 +925,9 @@
       }
 
       const prod = PRODUCTS_CONFIG[recommendedKey];
-      const checkoutUrl = buildUtmUrl(prod.url, prod.goal);
-      const landingUrl = buildUtmUrl(prod.landingUrl, prod.landingGoal);
+      const landingUrl = buildInternalLandingUrl(prod.landingUrl, recommendedKey);
 
       let extraBlockHtml = '';
-      let secondaryLinksHtml = '';
 
       if (recommendedKey === 'book') {
         extraBlockHtml = `
@@ -990,16 +940,6 @@
             </ul>
           </div>
         `;
-        secondaryLinksHtml = `
-          <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
-            <a href="${landingUrl}" onclick="reachGoalSafe('${prod.landingGoal}')" class="font-semibold text-emeraldDeep underline hover:text-goldDark">
-              ${prod.landingLabel} →
-            </a>
-            <a href="${buildUtmUrl('utro_voevoda.html', 'goal_test_alt_utro')}" onclick="reachGoalSafe('goal_test_alt_utro')" class="text-slate-500 hover:text-emeraldDeep">
-              Или начать с утреннего формата за 249 ₽ →
-            </a>
-          </div>
-        `;
       } else if (recommendedKey === 'otek') {
         extraBlockHtml = `
           <div class="bg-ivory border border-slate-200 rounded-2xl p-4 my-4 text-left space-y-2 text-xs sm:text-sm text-slate-700">
@@ -1008,39 +948,15 @@
             <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Бонус + зачёт стоимости:</strong> 3 вечерних правила хирурга против утренних отёков и промокод на полный зачёт 149 ₽ при переходе на основную книгу.</span></div>
           </div>
         `;
-        secondaryLinksHtml = `
-          <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
-            <a href="${landingUrl}" onclick="reachGoalSafe('${prod.landingGoal}')" class="font-semibold text-emeraldDeep underline hover:text-goldDark">
-              ${prod.landingLabel} →
-            </a>
-            <a href="${buildUtmUrl('/', 'goal_test_alt_book_otek')}" onclick="reachGoalSafe('goal_test_alt_book_otek')" class="text-slate-500 hover:text-emeraldDeep">
-              Или полная книга (117 стр.) →
-            </a>
-          </div>
-        `;
       } else {
         extraBlockHtml = `
           <div class="bg-ivory border border-slate-200 rounded-2xl p-4 my-4 text-left space-y-2 text-xs sm:text-sm text-slate-700">
             <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протокол №1 (3 мин лёжа):</strong> мягкий запуск кровотока и лимфы ещё до подъёма с постели.</span></div>
             <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протоколы №2 и №3 (7 мин стоя):</strong> бережная разгрузка спины, шеи и утренний дренаж лица (антиотёк уже включён).</span></div>
-            <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Трекер на 7 дней + скидка на книгу:</strong> два 30-секундных приёма на рабочий день, лист практики на неделю и промокод на скидку при переходе на полную книгу.</span></div>
-          </div>
-        `;
-        secondaryLinksHtml = `
-          <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
-            <a href="${landingUrl}" onclick="reachGoalSafe('${prod.landingGoal}')" class="font-semibold text-emeraldDeep underline hover:text-goldDark">
-              ${prod.landingLabel} →
-            </a>
-            <a href="${buildUtmUrl('/', 'goal_test_alt_book_utro')}" onclick="reachGoalSafe('goal_test_alt_book_utro')" class="text-slate-500 hover:text-emeraldDeep">
-              Или полная книга (117 стр.) →
-            </a>
+            <div class="flex items-start gap-2"><span class="text-emeraldAccent font-bold">✔</span><span><strong>Протокол №4 (30 сек в течение дня) + трекер на 7 дней:</strong> два коротких приёма для сброса напряжения на работе, лист практики на неделю и промокод на скидку при переходе к полной книге.</span></div>
           </div>
         `;
       }
-
-      const oldPriceHtml = prod.oldPrice
-        ? `<span class="line-through text-slate-400 text-lg font-semibold mr-2">${prod.oldPrice}</span>`
-        : '';
 
       document.getElementById('recommendationCard').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
@@ -1060,22 +976,19 @@
         ${extraBlockHtml}
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-parchment/70 rounded-2xl p-4 sm:p-5 border border-gold/30">
-          <div class="text-center sm:text-left">
+          <div class="text-center sm:text-left sm:max-w-xs">
             <div class="flex items-baseline justify-center sm:justify-start">
-              ${oldPriceHtml}<span class="text-emeraldDeep font-extrabold text-3xl">${prod.price}</span>
+              <span class="text-emeraldDeep font-extrabold text-3xl">${prod.price}</span>
             </div>
-            <span class="block text-[11px] text-slate-600 mt-0.5">${prod.priceNote}</span>
+            <span class="block text-[11px] text-slate-600 leading-snug mt-1">${prod.priceNote}</span>
           </div>
 
-          <a href="${checkoutUrl}" target="_blank" rel="noopener"
+          <a href="${landingUrl}"
              onclick="reachGoalSafe('${prod.goal}')"
-             class="w-full sm:w-auto gold-gradient-btn font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl uppercase tracking-wider inline-flex items-center justify-center gap-2 text-center shrink-0">
-            <span>${prod.ctaText}</span>
-            <span>→</span>
+             class="w-full sm:w-auto gold-gradient-btn font-bold text-[13px] sm:text-base px-5 sm:px-7 py-3.5 rounded-xl inline-flex items-center justify-center whitespace-nowrap text-center shrink-0">
+            ${prod.ctaText}
           </a>
         </div>
-
-        ${secondaryLinksHtml}
       `;
 
       document.getElementById('quizContainer').classList.add('hidden');
